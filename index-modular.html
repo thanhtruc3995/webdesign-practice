@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0"
+		/>
+		<title>Reusable Components</title>
+
+		<!-- Shared CSS -->
+		<link
+			rel="stylesheet"
+			href="./shared/css/variables.css"
+		/>
+		<link
+			rel="stylesheet"
+			href="./shared/css/global.css"
+		/>
+
+		<!-- Component CSS -->
+		<link
+			rel="stylesheet"
+			href="./components/navbar/navbar.css"
+		/>
+		<link
+			rel="stylesheet"
+			href="./components/sidebar/sidebar.css"
+		/>
+		<link
+			rel="stylesheet"
+			href="./components/footer/footer.css"
+		/>
+		<link
+			rel="stylesheet"
+			href="./components/button/button.css"
+		/>
+		<link
+			rel="stylesheet"
+			href="./components/card/card.css"
+		/>
+	</head>
+	<body>
+		<!-- Component placeholders -->
+		<div id="navbar-placeholder"></div>
+		<div class="layout">
+			<aside id="sidebar-placeholder"></aside>
+			<main id="main-content-placeholder"></main>
+		</div>
+		<div id="footer-placeholder"></div>
+
+		<!-- Modular JS -->
+		<script type="module">
+			import { initNavbar } from "./components/navbar/navbar.js";
+			import { initSidebar } from "./components/sidebar/sidebar.js";
+			import { initFooter } from "./components/footer/footer.js";
+			import { initButtons } from "./components/button/button.js";
+			import { initCards } from "./components/card/card.js";
+			import { initDropdowns } from "./components/dropdown/dropdown.js";
+			import { initSearch } from "./components/search/search.js";
+			import { initTextArea } from "./components/textarea/textarea.js";
+			import { initPagination } from "./components/pagination/pagination.js";
+			import { initTables } from "./components/table/table.js";
+
+			// Load HTML dynamically
+			function loadComponent(url, placeholderId, callback) {
+				fetch(url)
+					.then((res) => res.text())
+					.then((html) => {
+						document.getElementById(placeholderId).innerHTML = html;
+						if (callback) callback();
+					})
+					.catch((err) => console.error(`Failed to load ${url}:`, err));
+			}
+
+			// Load components
+			loadComponent(
+				"./components/navbar/navbar.html",
+				"navbar-placeholder",
+				initNavbar
+			);
+			loadComponent(
+				"./components/sidebar/sidebar.html",
+				"sidebar-placeholder",
+				initSidebar
+			);
+			loadComponent(
+				"./components/footer/footer.html",
+				"footer-placeholder",
+				initFooter
+			);
+			loadComponent(
+				"./components/main/main.html",
+				"main-content-placeholder",
+				() => {
+					initButtons();
+					initCards();
+					initDropdowns();
+					initSearch();
+					initTextArea();
+					initPagination();
+					initTables();
+				}
+			);
+		</script>
+	</body>
+</html>

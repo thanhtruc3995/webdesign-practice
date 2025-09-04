@@ -1,0 +1,101 @@
+/* Wrapper container for search + filter */
+.search-bar-container {
+  display: grid;
+  grid-template-columns: var(--filter-width) 1fr 44px;
+  align-items: center;
+  overflow: hidden;
+  width: var(--control-width);
+}
+
+/* Filter dropdown */
+.filter-dropdown {
+  position: relative;
+  width: 150px;
+  background: #fff;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  cursor: pointer;
+  height: var(--input-height);
+}
+
+.filter-selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  height: 100%;
+}
+
+.filter-selected span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 8px;
+}
+
+.filter-selected .icon-dropdown {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Dropdown options */
+.filter-options {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+.filter-options li {
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.filter-options li:hover {
+  background: var(--bg-light);
+}
+
+/* Search input inside wrapper */
+.search-input-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  height: var(--input-height);
+  background: #fff;
+}
+
+.search-input-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0 12px;
+  font-size: 16px;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  stroke: var(--primary);
+}

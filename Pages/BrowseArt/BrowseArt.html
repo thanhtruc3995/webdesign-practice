@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Browse Art | Human Factor</title>
+		<link rel="stylesheet" href="../shared/assets/css/reset.css">
+		<link rel="stylesheet" href="../shared/assets/css/variables.css">
+		<link rel="stylesheet" href="../shared/assets/css/typography.css">
+		<link rel="stylesheet" href="../shared/assets/css/utilities.css">
+		<link rel="stylesheet" href="../components/navbar/navbar.css">
+		<link rel="stylesheet" href="../components/search/search.css">
+		<link rel="stylesheet" href="../components/search-with-filter/search-wtih-filter.css">
+		<link rel="stylesheet" href="../components/card/card.css">
+		<link rel="stylesheet" href="../components/pagination/pagination.css">
+		<link rel="stylesheet" href="../components/footer/footer.css">
+		<link rel="stylesheet" href="../styles.css">
+		<link rel="stylesheet" href="./BrowseArt.css">
+</head>
+<body>
+	<!-- Navbar -->
+	<div id="navbar-container">
+		<!-- navbar.html -->
+		<header class="navbar">
+			<div class="navbar__container">
+				<button class="navbar__hamburger" aria-label="Toggle menu">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<line x1="3" y1="12" x2="21" y2="12"></line>
+						<line x1="3" y1="6" x2="21" y2="6"></line>
+						<line x1="3" y1="18" x2="21" y2="18"></line>
+					</svg>
+				</button>
+				<img src="../logo.webp" alt="Logo" class="navbar__logo" />
+				<nav class="navbar__links">
+					<a href="#" class="active">Home</a>
+					<a href="#">About Us</a>
+					<a href="#">Gallery</a>
+					<a href="#">Artists</a>
+					<a href="#">Guidelines</a>
+					<a href="#">Contact Us</a>
+				</nav>
+				<div class="navbar__actions">
+					<div class="navbar__actions-logged-out">
+						<a href="#" class="login">Login</a>
+						<button class="btn btn-primary">Submit an Artwork</button>
+					</div>
+					<div class="navbar__actions-logged-in">
+						<button class="btn btn-primary">Submit an Artwork</button>
+						<button class="btn btn-hero" id="dashboardToggle">Go to Dashboard</button>
+					</div>
+				</div>
+				<div class="navbar__mobile-panel">
+					<nav class="mobile-links">
+						<a href="#" class="active">Home</a>
+						<a href="#">About Us</a>
+						<a href="#">Gallery</a>
+						<a href="#">Artists</a>
+						<a href="#">Guidelines</a>
+						<a href="#">Contact Us</a>
+					</nav>
+					<div class="mobile-actions">
+						<div class="mobile-actions-logged-out">
+							<a href="#" class="login">Login</a>
+							<button class="btn btn-primary">Submit an Artwork</button>
+						</div>
+						<div class="mobile-actions-logged-in">
+							<button class="btn btn-primary">Submit an Artwork</button>
+							<button class="btn btn-hero" id="dashboardToggle">Go to Dashboard</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+	</div>
+
+	<main class="browse-art-main">
+		<!-- Search and Filter Section -->
+		<section class="browse-art-search-section">
+			<div class="search-bar-wrapper">
+				<div class="filter-dropdown">
+					<span id="selected-filter">Submitted</span>
+					<svg class="icon icon-dropdown" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+					</svg>
+					<ul class="filter-options">
+						<li data-value="Submitted">Submitted</li>
+						<li data-value="Approved">Approved</li>
+						<li data-value="Rejected">Rejected</li>
+					</ul>
+				</div>
+				<div class="search-input-box">
+					<input type="text" placeholder="Search artworks..." />
+					<button class="icon-button">
+						<svg class="icon icon-search" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<circle cx="11" cy="11" r="8" stroke-width="2"/>
+							<line x1="21" y1="21" x2="16.65" y2="16.65" stroke-width="2"/>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- Card Grid Section -->
+		<section class="browse-art-cards-section">
+			<div class="card-grid">
+				<!-- Example cards, repeat as needed -->
+				<article class="card card--desktop">
+					<img src="https://placehold.co/360x220" alt="Artwork preview" class="card__media" />
+					<div class="card__side">
+						<div class="card__text">
+							<h3 class="card__title">Artwork Title</h3>
+							<p class="card__meta">By: Artist Name</p>
+						</div>
+						<button class="btn btn-primary card__btn">
+							<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+							</svg>
+							View Details
+						</button>
+					</div>
+				</article>
+				<article class="card card--desktop">
+					<img src="https://placehold.co/360x220" alt="Artwork preview" class="card__media" />
+					<div class="card__side">
+						<div class="card__text">
+							<h3 class="card__title">Artwork Title</h3>
+							<p class="card__meta">By: Artist Name</p>
+						</div>
+						<button class="btn btn-primary card__btn">
+							<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+							</svg>
+							View Details
+						</button>
+					</div>
+				</article>
+				<article class="card card--desktop">
+					<img src="https://placehold.co/360x220" alt="Artwork preview" class="card__media" />
+					<div class="card__side">
+						<div class="card__text">
+							<h3 class="card__title">Artwork Title</h3>
+							<p class="card__meta">By: Artist Name</p>
+						</div>
+						<button class="btn btn-primary card__btn">
+							<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+							</svg>
+							View Details
+						</button>
+					</div>
+				</article>
+				<!-- Add more cards as needed -->
+			</div>
+		</section>
+
+		<!-- Pagination Section -->
+		<section class="browse-art-pagination-section">
+			<div class="pagination">
+				<button class="pagination-btn" aria-label="Previous page" disabled>
+					<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+					</svg>
+					<span class="btn-text">Previous</span>
+				</button>
+				<span class="page-number active" aria-current="page">1</span>
+				<span class="page-number">2</span>
+				<span class="page-number">3</span>
+				<button class="pagination-btn" aria-label="Next page">
+					<span class="btn-text">Next</span>
+					<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+					</svg>
+				</button>
+			</div>
+		</section>
+	</main>
+
+	<!-- Footer -->
+	<footer class="footer">
+		<div class="footer__container">
+			<div class="footer__branding">
+				<img src="../logo.webp" alt="Logo" class="footer__logo" />
+				<p class="footer__copy">Copyright 2025 © 2025 Human Factor</p>
+			</div>
+			<div class="footer__links-group">
+				<h4 class="footer__title">Quick Links</h4>
+				<nav class="footer__links">
+					<a href="#">Home</a>
+					<a href="#">About Us</a>
+					<a href="#">Browse Gallery</a>
+					<a href="#">Browse Artists</a>
+					<a href="#">Guidelines</a>
+					<a href="#">Contact Us</a>
+					<a href="#">Terms & Conditions</a>
+				</nav>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../shared/assets/js/global.js"></script>
+	<script src="../components/navbar/navbar.js"></script>
+	<script src="../components/dropdown/dropdown.js"></script>
+	<script src="../components/text-area/text-area.js"></script>
+</body>
+</body>
+<script src="./BrowseArt.js"></script>
+</html>

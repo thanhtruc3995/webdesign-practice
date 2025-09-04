@@ -1,0 +1,44 @@
+/* BrowseArt Page Custom Styles */
+
+.browse-art-main {
+  padding: 2rem 0 4rem 0;
+  background: #fafbfc;
+  min-height: 100vh;
+}
+
+.browse-art-search-section {
+  max-width: 1100px;
+  margin: 0 auto 2rem auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.browse-art-cards-section {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.browse-art-pagination-section {
+  max-width: 1100px;
+  margin: 2rem auto 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 700px) {
+  .browse-art-search-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}

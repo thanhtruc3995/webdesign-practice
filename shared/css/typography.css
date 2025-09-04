@@ -1,0 +1,72 @@
+/* Global element styles */
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font);
+  color: var(--text);
+  line-height: 1.5;
+  background: #fff;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 1rem 0;
+  font-weight: 600;
+  color: var(--text);
+}
+
+h1 { font-size: 32px; }
+h2 { font-size: 24px; }
+h3 { font-size: 20px; }
+h4 { font-size: 18px; }
+h5 { font-size: 16px; }
+h6 { font-size: 14px; }
+
+/* Paragraphs and text */
+p {
+  margin: 0 0 1rem 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+small, .text-small {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Lists */
+ul, ol {
+  margin: 0 0 1rem 1.5rem;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+/* Sections */
+section.section {
+  margin: 40px auto;
+  max-width: var(--container-width);
+  padding: 0 24px;
+}
+
+/* Div spacing helper (can be extended) */
+div {
+  box-sizing: border-box;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: var(--text);
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--primary);
+}
+ 
